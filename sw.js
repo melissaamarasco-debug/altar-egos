@@ -1,6 +1,6 @@
 // Altar Egos offline support. Change VERSION whenever any file changes,
 // so every family's app picks up the update the next time it opens.
-const VERSION = "ae-2026-12-10";
+const VERSION = "ae-2026-12-10b";
 const FILES = [
   "./",
   "index.html",

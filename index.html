@@ -252,7 +252,6 @@ blockquote{margin:0;font-family:var(--fh);font-weight:700;font-size:22px;line-he
     <h2>Pray the Rosary</h2>
     <p class="muted" id="rToday"></p>
     <div class="sets" id="sets"></div>
-    <div class="row" id="voiceRow" hidden><label class="small" for="voiceSel"><b>Reading voice</b></label><select class="vsel" id="voiceSel"></select><button class="dn" type="button" id="voiceTry">Try it</button></div>
    </div>
    <div class="ros">
     <svg class="beads" id="beads" viewBox="0 0 320 450" role="img" aria-label="Rosary showing which bead you are on"></svg>
@@ -891,9 +890,6 @@ function myVoice(){const vs=voices(),want=store.get("voice","");return vs.find(v
 function say(t){if(!HAS_TTS)return;try{speechSynthesis.cancel();const v=myVoice();
  /* short sentence-sized pieces sound smoother and avoid browsers cutting off long prayers */
  String(t).match(/[^.!?;:]+[.!?;:]*\s*/g).map(s=>s.trim()).filter(Boolean).forEach(s=>{const u=new SpeechSynthesisUtterance(s);if(v){u.voice=v;u.lang=v.lang}u.rate=.92;u.pitch=1.06;speechSynthesis.speak(u)})}catch(e){}}
-function fillVoices(){const sel=$("#voiceSel");if(!sel)return;const vs=voices(),cur=myVoice();$("#voiceRow").hidden=!HAS_TTS||!vs.length;
- sel.innerHTML=vs.map(v=>`<option value="${esc(v.name)}"${cur&&v.name==cur.name?" selected":""}>${esc(v.name.replace(/^(Microsoft|Google)\s+/,"").replace(/\s*\(.*$/,"").replace(/\s+Online$/,"").trim()+(/en[-_]GB/i.test(v.lang)?" · British":/en[-_]AU/i.test(v.lang)?" · Australian":/en[-_]IE/i.test(v.lang)?" · Irish":/en[-_]IN/i.test(v.lang)?" · Indian":/en[-_]ZA/i.test(v.lang)?" · South African":""))}${vScore(v)>=40?" (sounds most natural)":""}</option>`).join("")}
-if(HAS_TTS){try{speechSynthesis.addEventListener("voiceschanged",fillVoices)}catch(e){}}
 /* Recorded prayers: list each file published beside the page, e.g. hail:"audio/hail.mp3".
    A prayer with a recording plays it; the others fall back to the device voice. */
 const AUDIO=Object.fromEntries(["sign","creed","our","hail","glory","fatima","queen","closing","angel","grace","contrition","michael","memorare","morning"].map(id=>[id,"audio/"+id+".wav"]));
@@ -1074,9 +1070,6 @@ function show(){let v=location.hash.slice(1);if(v=="lent-preview"||v=="lent")v="
 window.addEventListener("hashchange",show);
 
 renderToday();renderPrayers();drawBeads();renderRosaryHead();renderSets();renderStep();renderSaints();renderListen();renderSeason();show();
-fillVoices();
-$("#voiceSel").addEventListener("change",e=>{store.set("voice",e.target.value);say("Hail Mary, full of grace, the Lord is with thee.")});
-$("#voiceTry").addEventListener("click",()=>sayText("Hail Mary, full of grace, the Lord is with thee."));
 }
 </script>
 <div id="aeInstall" class="ae-install" role="dialog" aria-label="Add Altar Egos to your home screen" hidden>
